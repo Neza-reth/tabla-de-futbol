@@ -1,0 +1,268 @@
+/* Estilos generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: #f4f7fc;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #0a3d62;
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #0a3d62;
+}
+
+h2 {
+    color: #0a3d62;
+    margin-bottom: 15px;
+}
+
+/* Estilos para compartir tabla */
+.share-container {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+.share-container h3 {
+    margin-top: 0;
+    color: #343a40;
+}
+
+.share-input-group {
+    display: flex;
+    margin-bottom: 10px;
+}
+
+.share-input-group input {
+    flex: 1;
+    margin-right: 10px;
+}
+
+#share-link-container {
+    display: none;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+}
+
+#share-link {
+    width: 100%;
+    margin-bottom: 10px;
+    background-color: #f0f0f0;
+    cursor: text;
+}
+
+.test-btn {
+    margin-top: 15px;
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.test-btn:hover {
+    background-color: #5a6268;
+}
+
+#export-container {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+}
+
+#export-btn {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+#export-btn:hover {
+    background-color: #218838;
+}
+
+/* Estilos del formulario */
+.form-container {
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #f1f8ff;
+    border-radius: 8px;
+    border-left: 4px solid #0a3d62;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.form-row .form-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.btn {
+    padding: 10px 15px;
+    background-color: #0a3d62;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-right: 10px;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #1e5f8c;
+}
+
+#cancel-btn {
+    background-color: #e74c3c;
+}
+
+#cancel-btn:hover {
+    background-color: #c0392b;
+}
+
+/* Estilos de la tabla */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.05);
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #0a3d62;
+    color: white;
+    font-weight: bold;
+    position: sticky;
+    top: 0;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+tbody tr:hover {
+    background-color: #f1f8ff;
+}
+
+/* Estilos para los botones de acción en la tabla */
+.action-btn {
+    padding: 5px 10px;
+    margin: 0 3px;
+    font-size: 14px;
+}
+
+.edit-btn {
+    background-color: #3498db;
+}
+
+.edit-btn:hover {
+    background-color: #2980b9;
+}
+
+.delete-btn {
+    background-color: #e74c3c;
+}
+
+.delete-btn:hover {
+    background-color: #c0392b;
+}
+
+/* Estilos responsivos */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    th, td {
+        padding: 8px;
+        font-size: 14px;
+    }
+    
+    .form-container {
+        padding: 15px;
+    }
+}
+
+/* Estilos para posiciones destacadas */
+tr.position-1 {
+    background-color: #ffeaa7 !important;
+}
+
+tr.position-2 {
+    background-color: #dfe6e9 !important;
+}
+
+tr.position-3 {
+    background-color: #fab1a0 !important;
+}
+
+/* Zona de clasificación (ejemplo: primeros 4) */
+tr.qualification-zone {
+    border-left: 4px solid #27ae60;
+}
+
+/* Zona de descenso (ejemplo: últimos 3) */
+tr.relegation-zone {
+    border-left: 4px solid #e74c3c;
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabla de Posiciones de Fútbol</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Firebase SDK (opcional) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Tabla de Posiciones de Fútbol</h1>
+        
+        <div class="share-container">
+            <h3>Compartir Tabla</h3>
+            <div class="share-input-group">
+                <input type="text" id="table-id" placeholder="ID de la tabla (opcional)">
+                <button id="load-table-btn" class="btn">Cargar Tabla</button>
+                <button id="create-table-btn" class="btn">Crear Nueva Tabla</button>
+            </div>
+            <div id="share-link-container" style="display: none;">
+                <p>Comparte este enlace para que otros vean tu tabla:</p>
+                <input type="text" id="share-link" readonly>
+                <button id="copy-link-btn" class="btn">Copiar Enlace</button>
+            </div>
+            <div id="export-container">
+                <button id="export-btn" class="btn">Exportar a HTML</button>
+                <a id="download-link" style="display:none;"></a>
+            </div>
+        </div>
+        
+        <div class="form-container">
+            <h2>Agregar/Editar Equipo</h2>
+            <form id="team-form">
+                <div class="form-group">
+                    <label for="team-name">Equipo:</label>
+                    <input type="text" id="team-name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="team-played">PJ:</label>
+                        <input type="number" id="team-played" min="0" value="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="team-won">PG:</label>
+                        <input type="number" id="team-won" min="0" value="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="team-drawn">PE:</label>
+                        <input type="number" id="team-drawn" min="0" value="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="team-lost">PP:</label>
+                        <input type="number" id="team-lost" min="0" value="0" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="team-gf">GF:</label>
+                        <input type="number" id="team-gf" min="0" value="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="team-ga">GC:</label>
+                        <input type="number" id="team-ga" min="0" value="0" required>
+                    </div>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" id="submit-btn" class="btn">Guardar</button>
+                    <button type="button" id="cancel-btn" class="btn">Cancelar</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="table-container">
+            <h2>Tabla de Posiciones</h2>
+            <table id="standings-table">
+                <thead>
+                    <tr>
+                        <th>Pos</th>
+                        <th>Equipo</th>
+                        <th>PJ</th>
+                        <th>PG</th>
+                        <th>PE</th>
+                        <th>PP</th>
+                        <th>GF</th>
+                        <th>GC</th>
+                        <th>DG</th>
+                        <th>Pts</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="standings-body">
+                    <!-- Aquí se insertarán las filas de la tabla dinámicamente -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
